@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎥 Tetris com Gravação - Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff;
+            margin-bottom: 20px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #00ffff;
+            text-align: left;
+        }
+        
+        .feature-card h3 {
+            color: #00ffff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .demo-buttons {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .demo-btn {
+            background: linear-gradient(45deg, #ff6600, #ff8800);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .demo-btn:hover {
+            background: linear-gradient(45deg, #ff8800, #ffaa00);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+        }
+        
+        .demo-btn.primary {
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+        }
+        
+        .demo-btn.primary:hover {
+            background: linear-gradient(45deg, #0080ff, #00ffff);
+        }
+        
+        .instructions {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #ffaa00;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #ffaa00;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .warning {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff6666;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .warning h4 {
+            color: #ff6666;
+            margin: 0 0 10px 0;
+        }
+        
+        .game-preview {
+            margin: 30px 0;
+            border: 3px solid #00ffff;
+            border-radius: 15px;
+            overflow: hidden;
+            max-width: 100%;
+            height: 600px;
+        }
+        
+        .game-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .demo-btn {
+                width: 90%;
+                max-width: 300px;
+            }
+            
+            .game-preview {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🎥 Tetris com Sistema de Gravação Completo</h1>
+        <p style="font-size: 1.2em; margin-bottom: 30px;">
+            Grave suas melhores partidas com webcam e captura de tela profissional!
+        </p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>📹 Webcam Integrada</h3>
+                <ul class="feature-list">
+                    <li>✅ Webcam flutuante e redimensionável</li>
+                    <li>✅ 3 tamanhos: Pequeno, Médio, Grande</li>
+                    <li>✅ Posicionamento automático (4 cantos)</li>
+                    <li>✅ Arrastável com mouse</li>
+                    <li>✅ Controles visuais integrados</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>⏺️ Gravação de Tela</h3>
+                <ul class="feature-list">
+                    <li>✅ Captura de tela em alta qualidade</li>
+                    <li>✅ Gravação em formato WebM</li>
+                    <li>✅ Timer de gravação em tempo real</li>
+                    <li>✅ Indicador visual de status</li>
+                    <li>✅ Download automático do arquivo</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🎮 Para Streamers</h3>
+                <ul class="feature-list">
+                    <li>✅ Interface otimizada para streaming</li>
+                    <li>✅ Controles não-intrusivos</li>
+                    <li>✅ Webcam posicionável</li>
+                    <li>✅ Qualidade de vídeo profissional</li>
+                    <li>✅ Compatível com OBS</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h3>📱 Responsivo</h3>
+                <ul class="feature-list">
+                    <li>✅ Funciona em desktop e mobile</li>
+                    <li>✅ Controles adaptativos</li>
+                    <li>✅ Interface otimizada para touch</li>
+                    <li>✅ Webcam redimensiona automaticamente</li>
+                    <li>✅ Gravação em qualquer dispositivo</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="demo-buttons">
+            <a href="tetris.html" class="demo-btn primary">🎮 Jogar Agora</a>
+            <a href="test.html" class="demo-btn">📱 Teste Responsivo</a>
+            <button class="demo-btn" onclick="checkBrowserSupport()">🔍 Verificar Compatibilidade</button>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 Como Usar as Funcionalidades de Gravação:</h3>
+            <ol>
+                <li><strong>Ativar Webcam:</strong> Clique no botão 📹 para ligar a webcam. Permita o acesso quando solicitado.</li>
+                <li><strong>Configurar Webcam:</strong> Use os botões 📐 (tamanho) e 📍 (posição) para ajustar a webcam.</li>
+                <li><strong>Iniciar Gravação:</strong> Clique no botão ⏺️ para iniciar a captura de tela. Permita o acesso.</li>
+                <li><strong>Jogar:</strong> Jogue normalmente! A gravação captura tudo automaticamente.</li>
+                <li><strong>Parar Gravação:</strong> Clique em ⏹️ para parar. O botão 💾 aparecerá para download.</li>
+                <li><strong>Download:</strong> Clique em 💾 para baixar sua gravação em formato WebM.</li>
+            </ol>
+        </div>
+        
+        <div class="warning">
+            <h4>⚠️ Requisitos e Compatibilidade:</h4>
+            <p><strong>Navegadores Suportados:</strong> Chrome 72+, Firefox 66+, Safari 13+, Edge 79+</p>
+            <p><strong>Permissões Necessárias:</strong> Câmera, Microfone, Captura de Tela</p>
+            <p><strong>HTTPS Obrigatório:</strong> As funcionalidades de mídia só funcionam em conexões seguras (HTTPS)</p>
+        </div>
+        
+        <div class="game-preview">
+            <iframe src="tetris.html"></iframe>
+        </div>
+        
+        <div style="margin-top: 40px; padding: 20px; background: rgba(0,0,0,0.5); border-radius: 10px;">
+            <h3>🚀 Tecnologias Utilizadas:</h3>
+            <p><strong>WebRTC:</strong> Captura de mídia em tempo real</p>
+            <p><strong>MediaRecorder API:</strong> Gravação nativa do navegador</p>
+            <p><strong>Canvas API:</strong> Renderização de jogos e efeitos</p>
+            <p><strong>Web Audio API:</strong> Efeitos sonoros de alta qualidade</p>
+            <p><strong>CSS Grid/Flexbox:</strong> Layout responsivo avançado</p>
+        </div>
+    </div>
+    
+    <script>
+        function checkBrowserSupport() {
+            const features = {
+                'getUserMedia': navigator.mediaDevices && navigator.mediaDevices.getUserMedia,
+                'getDisplayMedia': navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia,
+                'MediaRecorder': window.MediaRecorder,
+                'WebRTC': window.RTCPeerConnection
+            };
+            
+            let supported = [];
+            let unsupported = [];
+            
+            Object.entries(features).forEach(([name, support]) => {
+                if (support) {
+                    supported.push(name);
+                } else {
+                    unsupported.push(name);
+                }
+            });
+            
+            let message = "✅ RECURSOS SUPORTADOS:\\n" + supported.join(', ');
+            
+            if (unsupported.length > 0) {
+                message += "\\n\\n❌ RECURSOS NÃO SUPORTADOS:\\n" + unsupported.join(', ');
+                message += "\\n\\nRecomendamos usar Chrome, Firefox ou Edge mais recentes.";
+            } else {
+                message += "\\n\\n🎉 Seu navegador suporta todas as funcionalidades!";
+            }
+            
+            alert(message);
+        }
+        
+        // Verificar HTTPS
+        if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+            const warning = document.createElement('div');
+            warning.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                background: #ff0000;
+                color: white;
+                padding: 10px;
+                text-align: center;
+                z-index: 9999;
+                font-weight: bold;
+            `;
+            warning.innerHTML = '⚠️ AVISO: As funcionalidades de gravação só funcionam em HTTPS ou localhost!';
+            document.body.appendChild(warning);
+        }
+    </script>
+</body>
+</html>

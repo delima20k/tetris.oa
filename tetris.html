@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Tetris - Retro Games</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header do Jogo -->
+        <div class="game-header">
+            <div class="game-nav">
+                <a href="home.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Voltar
+                </a>
+                <div class="game-title">
+                    <i class="fas fa-th-large"></i>
+                    <span>TETRIS</span>
+                </div>
+                <div class="user-info" id="game-user-info">
+                    <span id="game-username">Convidado</span>
+                    <div class="user-avatar-small" id="game-user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header">
+            <h1>TETRIS</h1>
+            <div class="score-info">
+                <div class="score">Pontuação: <span id="score">0</span></div>
+                <div class="level">Nível: <span id="level">1</span></div>
+                <div class="lines">Linhas: <span id="lines">0</span></div>
+                <div class="audio-control">
+                    <button id="audio-toggle" title="Ligar/Desligar Som">🔊</button>
+                </div>
+                <div class="recording-controls">
+                    <button id="webcam-toggle" title="Ligar/Desligar Webcam">📹</button>
+                    <button id="screen-record" title="Gravar Tela">⏺️</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Webcam e controles de gravação -->
+        <div class="recording-panel" id="recording-panel" style="display: none;">
+            <div class="webcam-container">
+                <video id="webcam-video" autoplay muted playsinline></video>
+                <div class="webcam-controls">
+                    <button id="webcam-size" title="Alterar tamanho da webcam">📐</button>
+                    <button id="webcam-position" title="Mover webcam">📍</button>
+                </div>
+            </div>
+            <div class="recording-status">
+                <div id="recording-indicator" class="recording-off">
+                    <span class="status-dot"></span>
+                    <span id="recording-text">Parado</span>
+                    <span id="recording-time">00:00</span>
+                </div>
+                <div class="recording-buttons">
+                    <button id="start-recording" title="Iniciar gravação">▶️</button>
+                    <button id="stop-recording" title="Parar gravação" disabled>⏹️</button>
+                    <button id="download-recording" title="Baixar gravação" style="display: none;">💾</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-board">
+            <div class="left-panel">
+                <div class="next-piece">
+                    <h3>Próxima Peça</h3>
+                    <canvas id="next-canvas" width="80" height="80"></canvas>
+                </div>
+                
+                <div class="high-scores">
+                    <h3>Melhores Pontuações</h3>
+                    <ol id="high-scores-list">
+                        <li>Carregando...</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="main-game">
+                <canvas id="game-canvas" width="300" height="600"></canvas>
+                <div class="game-over-screen" id="game-over-screen" style="display: none;">
+                    <h2>GAME OVER</h2>
+                    <p>Sua pontuação: <span id="final-score">0</span></p>
+                    <input type="text" id="player-name" placeholder="Digite seu nome" maxlength="10">
+                    <button id="save-score-btn">Salvar Pontuação</button>
+                    <button id="restart-btn">Jogar Novamente</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <h3>Controles:</h3>
+            <ul>
+                <li><kbd>←</kbd> <kbd>→</kbd> Mover</li>
+                <li><kbd>↓</kbd> Acelerar descida</li>
+                <li><kbd>↑</kbd> ou <kbd>Space</kbd> Rotacionar</li>
+                <li><kbd>P</kbd> Pausar</li>
+                <li><kbd>R</kbd> Reiniciar</li>
+            </ul>
+        </div>
+        
+        <div class="mobile-controls">
+            <div class="swipe-info">
+                <p>🔄 Toque: Girar | ← → Deslize: Mover | ↓ Deslize: Acelerar</p>
+            </div>
+            <div class="control-row">
+                <button id="rotate-btn">↻</button>
+                <button id="down-btn">↓</button>
+            </div>
+            <div class="control-row">
+                <button id="left-btn">←</button>
+                <button id="right-btn">→</button>
+            </div>
+            <div class="control-row">
+                <button id="pause-btn">⏸</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./js/script.js"></script>
+    <script>
+        // Integração com sistema de usuários
+        document.addEventListener('DOMContentLoaded', () => {
+            // Carregar informações do usuário
+            loadUserInfo();
+            
+            // Sobrescrever saveScore para integrar com sistema
+            const originalGame = window.TetrisGame;
+            if (originalGame) {
+                const originalSaveScore = originalGame.prototype.saveScore;
+                originalGame.prototype.saveScore = function() {
+                    // Salvar no sistema local do jogo
+                    if (originalSaveScore) {
+                        originalSaveScore.call(this);
+                    }
+                    
+                    // Salvar no sistema de usuários se estiver logado
+                    const session = localStorage.getItem('retroGamesSession') || 
+                                   sessionStorage.getItem('retroGamesSession');
+                    
+                    if (session) {
+                        try {
+                            const userData = JSON.parse(session);
+                            const users = JSON.parse(localStorage.getItem('retroGamesUsers')) || [];
+                            const user = users.find(u => u.id === userData.userId);
+                            
+                            if (user) {
+                                if (!user.scores) user.scores = [];
+                                user.scores.push({
+                                    game: 'tetris',
+                                    score: this.score,
+                                    level: this.level,
+                                    lines: this.lines,
+                                    date: new Date().toISOString()
+                                });
+                                
+                                // Manter apenas os 20 melhores scores
+                                user.scores = user.scores
+                                    .sort((a, b) => b.score - a.score)
+                                    .slice(0, 20);
+                                
+                                localStorage.setItem('retroGamesUsers', JSON.stringify(users));
+                                
+                                // Mostrar mensagem de sucesso
+                                showGameMessage('Pontuação salva no seu perfil!', 'success');
+                            }
+                        } catch (error) {
+                            console.error('Erro ao salvar pontuação do usuário:', error);
+                        }
+                    }
+                };
+            }
+        });
+        
+        function loadUserInfo() {
+            const session = localStorage.getItem('retroGamesSession') || 
+                           sessionStorage.getItem('retroGamesSession');
+            
+            if (session) {
+                try {
+                    const userData = JSON.parse(session);
+                    const users = JSON.parse(localStorage.getItem('retroGamesUsers')) || [];
+                    const user = users.find(u => u.id === userData.userId);
+                    
+                    if (user) {
+                        document.getElementById('game-username').textContent = user.name;
+                        
+                        const avatar = document.getElementById('game-user-avatar');
+                        if (user.avatar) {
+                            avatar.innerHTML = `<img src="${user.avatar}" alt="Avatar">`;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Erro ao carregar informações do usuário:', error);
+                }
+            }
+        }
+        
+        function showGameMessage(message, type = 'info') {
+            const messageEl = document.createElement('div');
+            messageEl.className = `game-message ${type}`;
+            messageEl.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            messageEl.style.cssText = `
+                position: fixed;
+                top: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 9999;
+                padding: 15px 20px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 600;
+                background: ${type === 'success' ? 'linear-gradient(45deg, #00aa00, #00ff00)' : 'linear-gradient(45deg, #0066aa, #00aaff)'};
+                border: 2px solid ${type === 'success' ? '#00ff00' : '#00aaff'};
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                animation: slideInDown 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            
+            document.body.appendChild(messageEl);
+            
+            setTimeout(() => {
+                if (messageEl && messageEl.parentElement) {
+                    messageEl.remove();
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+<script>
+    // Marcar Tetris como último jogado ao entrar na página
+    (function(){
+        try {
+            localStorage.setItem('retro_last_game', JSON.stringify({ key: 'tetris', label: 'Jogar Tetris', href: '/game' }));
+        } catch(e) {}
+    })();
+</script>

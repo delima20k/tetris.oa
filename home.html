@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Retro Games - Jogos Clássicos Online</title>
+    <link rel="stylesheet" href="./css/home-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span class="logo-text">Retro Games</span>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#games">Jogos</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <!-- User Section -->
+            <div class="user-section">
+                <!-- Quando não logado -->
+                <div class="auth-buttons" id="auth-buttons">
+                    <button class="btn-secondary" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                    <button class="btn-primary" id="register-btn">
+                        <i class="fas fa-user-plus"></i>
+                        Cadastro
+                    </button>
+                </div>
+                
+                <!-- Quando logado -->
+                <div class="user-profile" id="user-profile" style="display: none;">
+                    <div class="avatar-container">
+                        <img src="" alt="Avatar" id="user-avatar" class="user-avatar">
+                        <div class="default-avatar" id="default-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <span class="username" id="username">Usuário</span>
+                    <div class="dropdown">
+                        <button class="dropdown-btn">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#profile"><i class="fas fa-user-cog"></i> Perfil</a>
+                            <a href="#settings"><i class="fas fa-cog"></i> Configurações</a>
+                            <a href="#scores"><i class="fas fa-trophy"></i> Pontuações</a>
+                            <hr>
+                            <a href="#logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Sair</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="retro-text">Retro Games</span>
+                    <span class="subtitle">Reviva os Clássicos</span>
+                </h1>
+                <p class="hero-description">
+                    Jogue os melhores jogos clássicos diretamente no seu navegador! 
+                    Tetris, Pac-Man, Snake e muito mais. Diversão garantida com 
+                    gráficos nostálgicos e gameplay autêntico.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-hero-primary" id="hero-primary-btn">
+                        <i class="fas fa-play"></i>
+                        Jogar
+                    </button>
+                    <button class="btn-hero-secondary" onclick="exploreGames()">
+                        <i class="fas fa-gamepad"></i>
+                        Explorar Jogos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Games Grid -->
+    <section class="games-section" id="games">
+        <div class="container">
+            <h2 class="section-title">Jogos Disponíveis</h2>
+            <div class="games-grid">
+                <div class="game-card featured" onclick="playTetris()">
+                    <div class="game-image">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>Tetris</h3>
+                        <p>O clássico jogo de blocos com efeitos visuais e sonoros incríveis!</p>
+                        <div class="game-features">
+                            <span class="feature-tag">🎥 Gravação</span>
+                            <span class="feature-tag">📱 Responsivo</span>
+                            <span class="feature-tag">🔊 Som</span>
+                        </div>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                            Jogar Agora
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="game-card pacman-card" id="pacman">
+                    <div class="game-image">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>Pac-Man</h3>
+                        <p>O famoso jogo do fantasminha que conquistou o mundo!</p>
+                        <div class="game-features">
+                            <span class="feature-tag">👻 Arcade</span>
+                            <span class="feature-tag">📱 Responsivo</span>
+                            <span class="feature-tag">🔊 Som</span>
+                        </div>
+                        <button class="play-btn" data-game="pacman">
+                            <i class="fas fa-play"></i>
+                            Jogar Agora
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="game-card coming-soon">
+                    <div class="game-image">
+                        <i class="fas fa-long-arrow-alt-right"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>Snake</h3>
+                        <p>Controle a cobrinha e colete frutas sem bater nas paredes!</p>
+                        <div class="coming-soon-label">Em Breve</div>
+                    </div>
+                </div>
+                
+                <div class="game-card coming-soon">
+                    <div class="game-image">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>Space Invaders</h3>
+                        <p>Defenda a Terra dos invasores espaciais neste shooter clássico!</p>
+                        <div class="coming-soon-label">Em Breve</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Por que escolher Retro Games?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Totalmente Responsivo</h3>
+                    <p>Jogue em qualquer dispositivo - desktop, tablet ou smartphone com controles otimizados.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Gravação Integrada</h3>
+                    <p>Grave suas melhores partidas com webcam e compartilhe com seus amigos!</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Sistema de Pontuação</h3>
+                    <p>Compete com outros jogadores e veja seu nome no topo das classificações!</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Efeitos Visuais</h3>
+                    <p>Explosões, partículas e animações que tornam os jogos ainda mais divertidos!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> Fazer Login</h3>
+                <button class="close-btn" onclick="closeModal('login-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Senha:</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="remember-me">
+                        <span class="checkmark"></span>
+                        Lembrar de mim
+                    </label>
+                    <a href="#forgot" class="link">Esqueci minha senha</a>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Entrar
+                </button>
+                <p class="auth-switch">
+                    Não tem conta? <a href="#register" onclick="switchToRegister()">Cadastre-se</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Criar Conta</h3>
+                <button class="close-btn" onclick="closeModal('register-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Nome:</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Senha:</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirmar Senha:</label>
+                    <input type="password" id="register-confirm" required>
+                </div>
+                <div class="form-group">
+                    <label for="avatar-upload">Avatar (opcional):</label>
+                    <input type="file" id="avatar-upload" accept="image/*">
+                    <div class="avatar-preview" id="avatar-preview"></div>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="agree-terms" required>
+                        <span class="checkmark"></span>
+                        Aceito os <a href="#terms" class="link">termos de uso</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    Criar Conta
+                </button>
+                <p class="auth-switch">
+                    Já tem conta? <a href="#login" onclick="switchToLogin()">Faça login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-gamepad"></i>
+                        <span class="logo-text">Retro Games</span>
+                    </div>
+                    <p>Reviva a nostalgia dos jogos clássicos com a tecnologia moderna!</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Jogos</h4>
+                    <ul>
+                        <li><a href="#tetris">Tetris</a></li>
+                        <li><a href="#pacman" onclick="playPacman(); return false;">Pac-Man</a></li>
+                        <li><a href="#snake">Snake (Em Breve)</a></li>
+                        <li><a href="#invaders">Space Invaders (Em Breve)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="#recording">Sistema de Gravação</a></li>
+                        <li><a href="#leaderboard">Classificações</a></li>
+                        <li><a href="#mobile">Versão Mobile</a></li>
+                        <li><a href="#api">API para Desenvolvedores</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><a href="#support">Suporte</a></li>
+                        <li><a href="#feedback">Feedback</a></li>
+                        <li><a href="#privacy">Privacidade</a></li>
+                        <li><a href="#terms">Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Retro Games. Todos os direitos reservados.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Conta (Perfil/Configurações/Pontuações) -->
+    <div class="modal" id="account-modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-cog"></i> Minha Conta</h3>
+                <button class="close-btn" onclick="closeModal('account-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="auth-form">
+                <div class="account-tabs">
+                    <button class="account-tab active" data-tab="tab-perfil"><i class="fas fa-user"></i> Perfil</button>
+                    <button class="account-tab" data-tab="tab-config"><i class="fas fa-cog"></i> Configurações</button>
+                    <button class="account-tab" data-tab="tab-scores"><i class="fas fa-trophy"></i> Pontuações</button>
+                </div>
+                <div class="tab-panels">
+                    <!-- Perfil -->
+                    <div class="tab-panel active" id="tab-perfil">
+                        <div class="form-group" style="text-align:center;">
+                            <div class="avatar-preview" style="margin: 0 auto;">
+                                <img id="account-avatar-preview" alt="Avatar" />
+                            </div>
+                            <div style="margin-top:10px;">
+                                <button class="btn-secondary" id="account-change-avatar"><i class="fas fa-image"></i> Trocar imagem</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="account-username">Nome de usuário</label>
+                            <input type="text" id="account-username" placeholder="Seu nome de usuário" />
+                        </div>
+                        <div class="form-group">
+                            <label for="account-gender">Sexo</label>
+                            <select id="account-gender" style="width:100%; padding: 12px 15px; background: rgba(255,255,255,0.1); border: 2px solid rgba(0,255,255,0.3); border-radius: 10px; color: white;">
+                                <option value="">Não informar</option>
+                                <option value="F">Feminino</option>
+                                <option value="M">Masculino</option>
+                                <option value="O">Outro</option>
+                            </select>
+                        </div>
+                        <div style="display:flex; gap:10px; justify-content:flex-end;">
+                            <button class="btn-primary" id="account-save-profile"><i class="fas fa-save"></i> Salvar</button>
+                        </div>
+                    </div>
+
+                    <!-- Configurações -->
+                    <div class="tab-panel" id="tab-config">
+                        <div class="form-group">
+                            <label for="account-email">Email</label>
+                            <input type="email" id="account-email" placeholder="seu@email.com" />
+                        </div>
+                        <div class="form-group">
+                            <label for="account-phone">Telefone (recuperação)</label>
+                            <input type="tel" id="account-phone" placeholder="(00) 00000-0000" />
+                        </div>
+                        <div style="display:flex; gap:10px; justify-content:flex-end;">
+                            <button class="btn-primary" id="account-save-settings"><i class="fas fa-save"></i> Salvar</button>
+                        </div>
+                    </div>
+
+                    <!-- Pontuações -->
+                    <div class="tab-panel" id="tab-scores">
+                        <div class="form-group">
+                            <label>Total de pontos</label>
+                            <div id="account-total-points" style="font-size: 1.4em; color:#00ffff; font-weight:700;">0</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ranking Global</label>
+                            <div class="ranking-table-wrapper">
+                                <table class="ranking-table" id="ranking-table" style="width:100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(0,255,255,0.3);">Pos</th>
+                                            <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(0,255,255,0.3);">Jogador</th>
+                                            <th style="text-align:right; padding:8px; border-bottom:1px solid rgba(0,255,255,0.3);">Pontos</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ranking-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de recorte/ajuste de Avatar -->
+    <div class="modal" id="avatar-crop-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user"></i> Ajustar Avatar</h3>
+                <button class="close-btn" onclick="closeModal('avatar-crop-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="auth-form">
+                <div class="avatar-preview" style="text-align: center;">
+                    <img id="avatar-crop-preview" alt="Prévia do Avatar" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover;" />
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                    <button class="btn-secondary" id="avatar-keep-btn">
+                        <i class="fas fa-image"></i>
+                        Manter proporção
+                    </button>
+                    <button class="btn-primary" id="avatar-crop-btn">
+                        <i class="fas fa-crop"></i>
+                        Cortar quadrado
+                    </button>
+                </div>
+                <p style="text-align:center; margin-top:10px; color: rgba(255,255,255,0.7); font-size: 0.9em;">Limite: 2MB. A imagem será otimizada para até 256px.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Seleção de Modo de Jogo -->
+    <div class="modal" id="game-mode-modal">
+        <div class="modal-content game-mode-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-gamepad"></i> Selecionar Modo de Jogo</h2>
+                <span class="close" onclick="closeGameModeModal()">&times;</span>
+            </div>
+            
+            <div class="game-modes">
+                <div class="game-mode-option" onclick="startSoloGame()">
+                    <div class="mode-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="mode-info">
+                        <h3>Modo Solo</h3>
+                        <p>Jogue contra a máquina e teste suas habilidades</p>
+                        <ul>
+                            <li>Jogo clássico do Tetris</li>
+                            <li>Pontuação salva localmente</li>
+                            <li>Sem limite de tempo</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="game-mode-option" onclick="showMultiplayerOptions()">
+                    <div class="mode-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="mode-info">
+                        <h3>Modo Multiplayer</h3>
+                        <p>Enfrente outros jogadores online em tempo real</p>
+                        <ul>
+                            <li>Dois campos lado a lado</li>
+                            <li>Cronômetro configurável</li>
+                            <li>Ranking global</li>
+                            <li>Pontuação salva no servidor</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Opções Multiplayer -->
+    <div class="modal" id="multiplayer-modal">
+        <div class="modal-content multiplayer-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-users"></i> Multiplayer Online</h2>
+                <span class="close" onclick="closeMultiplayerModal()">&times;</span>
+            </div>
+            
+            <div class="multiplayer-options">
+                <div class="option-section">
+                    <h3><i class="fas fa-clock"></i> Duração da Partida</h3>
+                    <div class="time-options">
+                        <label class="time-option">
+                            <input type="radio" name="game-duration" value="5" checked>
+                            <span class="option-button">5 min</span>
+                        </label>
+                        <label class="time-option">
+                            <input type="radio" name="game-duration" value="10">
+                            <span class="option-button">10 min</span>
+                        </label>
+                        <label class="time-option">
+                            <input type="radio" name="game-duration" value="15">
+                            <span class="option-button">15 min</span>
+                        </label>
+                        <label class="time-option">
+                            <input type="radio" name="game-duration" value="20">
+                            <span class="option-button">20 min</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="option-section">
+                    <h3><i class="fas fa-door-open"></i> Entrar na Partida</h3>
+                    <div class="join-options">
+                        <button class="btn-multiplayer primary" onclick="createRoom()">
+                            <i class="fas fa-plus"></i>
+                            Criar Sala
+                        </button>
+                        <div class="join-room-section">
+                            <input type="text" id="room-code-input" placeholder="Código da Sala" maxlength="6">
+                            <button class="btn-multiplayer secondary" onclick="joinRoom()">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Entrar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="room-status" id="room-status" style="display: none;">
+                    <div class="status-header">
+                        <h4>Sala: <span id="current-room-code">ABC123</span></h4>
+                        <div class="status-indicator waiting">
+                            <span class="status-dot"></span>
+                            <span id="room-status-text">Aguardando jogador...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="players-info">
+                        <div class="player-slot">
+                            <div class="player-avatar" id="player1-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="player-name" id="player1-name">Você</div>
+                        </div>
+                        
+                        <div class="vs-indicator">VS</div>
+                        
+                        <div class="player-slot empty" id="player2-slot">
+                            <div class="player-avatar">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="player-name">Aguardando...</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-multiplayer danger" onclick="leaveRoom()">
+                        <i class="fas fa-door-closed"></i>
+                        Sair da Sala
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+            <script src="./js/multiplayer-simple.js"></script>
+            <script src="./js/home-script.js"></script>
+</body>
+</html>

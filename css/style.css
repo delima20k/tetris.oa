@@ -1,0 +1,1079 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10px;
+    overflow-x: hidden;
+}
+
+.game-container {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    max-width: 1200px;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header do Jogo */
+.game-header {
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+
+.game-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #00ffff;
+    text-decoration: none;
+    padding: 8px 15px;
+    border: 2px solid #00ffff;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: rgba(0, 255, 255, 0.1);
+    transform: translateX(-5px);
+}
+
+.game-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #00ffff;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.game-title i {
+    font-size: 1.2em;
+    animation: pulse 2s infinite;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+.user-avatar-small {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #333, #555);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00ffff;
+    font-size: 0.9em;
+    border: 2px solid #00ffff;
+}
+
+.user-avatar-small img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+
+.header h1 {
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: #00ffff;
+    text-shadow: 0 0 20px #00ffff;
+    margin-bottom: 10px;
+}
+
+.score-info {
+    display: flex;
+    justify-content: space-around;
+    font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+    font-weight: bold;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.score-info > div {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #00ffff;
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+}
+
+.audio-control {
+    flex: 0 0 auto !important;
+    min-width: auto !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+}
+
+.audio-control button {
+    background: linear-gradient(45deg, #00ffff, #0080ff);
+    border: 2px solid #00ffff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.audio-control button:hover {
+    background: linear-gradient(45deg, #0080ff, #00ffff);
+    transform: scale(1.1);
+}
+
+.audio-control button.muted {
+    background: linear-gradient(45deg, #666, #999);
+    border-color: #666;
+}
+
+.recording-controls {
+    flex: 0 0 auto !important;
+    min-width: auto !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    display: flex;
+    gap: 5px;
+}
+
+.recording-controls button {
+    background: linear-gradient(45deg, #ff6600, #ff8800);
+    border: 2px solid #ff6600;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.recording-controls button:hover {
+    background: linear-gradient(45deg, #ff8800, #ffaa00);
+    transform: scale(1.1);
+}
+
+.recording-controls button.active {
+    background: linear-gradient(45deg, #ff0000, #ff4444);
+    border-color: #ff0000;
+    animation: pulse 1s infinite;
+}
+
+.recording-panel {
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #ff6600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.webcam-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.webcam-container video {
+    width: 160px;
+    height: 120px;
+    border-radius: 8px;
+    border: 2px solid #00ffff;
+    background: #000;
+    object-fit: cover;
+}
+
+.webcam-container.size-small video {
+    width: 120px;
+    height: 90px;
+}
+
+.webcam-container.size-large video {
+    width: 200px;
+    height: 150px;
+}
+
+.webcam-controls {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    gap: 3px;
+}
+
+.webcam-controls button {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #fff;
+    border-radius: 3px;
+    width: 25px;
+    height: 25px;
+    color: white;
+    font-size: 0.8em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.webcam-controls button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.recording-status {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.recording-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid #666;
+}
+
+.recording-indicator.recording-on {
+    border-color: #ff0000;
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #666;
+}
+
+.recording-on .status-dot {
+    background: #ff0000;
+    animation: pulse 1s infinite;
+}
+
+.recording-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.recording-buttons button {
+    background: linear-gradient(45deg, #333, #555);
+    border: 2px solid #666;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.recording-buttons button:hover:not(:disabled) {
+    background: linear-gradient(45deg, #555, #777);
+    border-color: #888;
+    transform: scale(1.05);
+}
+
+.recording-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.recording-buttons button#start-recording:not(:disabled) {
+    background: linear-gradient(45deg, #00aa00, #00ff00);
+    border-color: #00aa00;
+}
+
+.recording-buttons button#stop-recording:not(:disabled) {
+    background: linear-gradient(45deg, #aa0000, #ff0000);
+    border-color: #aa0000;
+}
+
+.recording-buttons button#download-recording {
+    background: linear-gradient(45deg, #0066aa, #0088ff);
+    border-color: #0066aa;
+}
+
+/* Webcam flutuante no jogo */
+.floating-webcam {
+    position: fixed;
+    z-index: 1000;
+    border-radius: 12px;
+    border: 3px solid #00ffff;
+    background: #000;
+    cursor: move;
+    user-select: none;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(0, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+}
+
+.floating-webcam:hover {
+    border-color: #00ff88;
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.6),
+        0 0 25px rgba(0, 255, 136, 0.5);
+    transform: scale(1.02);
+}
+
+.floating-webcam:hover .webcam-mini-controls {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.floating-webcam video {
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #000;
+}
+
+/* Controles minimalistas da webcam */
+.webcam-mini-controls {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    display: flex;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 6px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: all;
+}
+
+.mini-control-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(5px);
+}
+
+.mini-control-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.mini-control-btn.play-btn {
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+}
+
+.mini-control-btn.play-btn.recording {
+    background: linear-gradient(45deg, #ff0000, #ff4444);
+    animation: pulse 1s infinite;
+}
+
+.mini-control-btn.move-btn {
+    background: linear-gradient(45deg, #4834d4, #686de0);
+}
+
+.mini-control-btn.close-btn {
+    background: linear-gradient(45deg, #ff4757, #ff6b7a);
+}
+
+.mini-control-btn.close-btn:hover {
+    background: linear-gradient(45deg, #ff3838, #ff5252);
+}
+
+.floating-webcam.size-small {
+    width: 140px;
+    height: 105px;
+}
+
+.floating-webcam.size-medium {
+    width: 180px;
+    height: 135px;
+}
+
+.floating-webcam.size-large {
+    width: 220px;
+    height: 165px;
+}
+
+.game-board {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    flex: 1;
+    min-height: 0;
+}
+
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.next-piece, .high-scores {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #00ffff;
+    min-width: 120px;
+}
+
+.next-piece h3, .high-scores h3 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: #00ffff;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+}
+
+#next-canvas {
+    display: block;
+    margin: 0 auto;
+    background: #000;
+    border: 1px solid #333;
+    width: 80px;
+    height: 80px;
+}
+
+.high-scores ol {
+    list-style: none;
+    counter-reset: item;
+}
+
+.high-scores li {
+    counter-increment: item;
+    margin-bottom: 5px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+.high-scores li::before {
+    content: counter(item) ". ";
+    color: #00ffff;
+    font-weight: bold;
+}
+
+.main-game {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+}
+
+#game-canvas {
+    background: #000;
+    border: 3px solid #00ffff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    max-width: min(90vw, 500px);
+    max-height: min(75vh, 900px);
+    width: auto;
+    height: auto;
+}
+
+.game-over-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #ff0000;
+    text-align: center;
+    min-width: 250px;
+}
+
+.game-over-screen h2 {
+    color: #ff0000;
+    margin-bottom: 15px;
+    font-size: 2em;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.game-over-screen p {
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.game-over-screen input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+    font-size: 1em;
+}
+
+.game-over-screen input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.game-over-screen button {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #00ffff, #0080ff);
+    color: white;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.game-over-screen button:hover {
+    background: linear-gradient(45deg, #0080ff, #00ffff);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3);
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+
+.controls h3 {
+    margin-bottom: 8px;
+    color: #00ffff;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+}
+
+.controls ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.controls li {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #00ffff;
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+}
+
+kbd {
+    background: #333;
+    color: #00ffff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin: 0 2px;
+}
+
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    flex-shrink: 0;
+}
+
+.swipe-info {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #00ffff;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.swipe-info p {
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    color: #00ffff;
+    margin: 0;
+}
+
+.control-row {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.mobile-controls button {
+    width: clamp(50px, 12vw, 70px);
+    height: clamp(50px, 12vw, 70px);
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #00ffff, #0080ff);
+    color: white;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.mobile-controls button:hover,
+.mobile-controls button:active {
+    background: linear-gradient(45deg, #0080ff, #00ffff);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .game-container {
+        max-width: 100%;
+        padding: 12px;
+    }
+    
+    .game-board {
+        gap: 12px;
+    }
+    
+    .left-panel {
+        gap: 12px;
+    }
+    
+    .next-piece, .high-scores {
+        min-width: 100px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 5px;
+        align-items: flex-start;
+    }
+    
+    .game-container {
+        padding: 10px;
+        min-height: 100vh;
+        border-radius: 10px;
+    }
+    
+    .header h1 {
+        margin-bottom: 8px;
+    }
+    
+    .score-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .score-info > div {
+        padding: 6px 10px;
+    }
+    
+    .recording-controls {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .recording-panel {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .webcam-container video {
+        width: 120px;
+        height: 90px;
+    }
+    
+    .recording-status {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .game-board {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .left-panel {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+        gap: 10px;
+    }
+    
+    .next-piece, .high-scores {
+        min-width: 110px;
+        flex: 1;
+        max-width: 140px;
+    }
+    
+    #next-canvas {
+        width: 60px;
+        height: 60px;
+    }
+    
+    #game-canvas {
+        max-height: 65vh;
+        max-width: min(95vw, 450px);
+    }
+    
+    .controls {
+        display: none;
+    }
+    
+    .mobile-controls {
+        display: flex;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        padding: 8px;
+    }
+    
+    .left-panel {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .next-piece, .high-scores {
+        max-width: none;
+        width: 100%;
+        min-width: 0;
+    }
+    
+    #game-canvas {
+        max-height: 60vh;
+        max-width: min(90vw, 400px);
+    }
+    
+    .control-row {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .score-info {
+        font-size: 0.8rem;
+    }
+    
+    .score-info > div {
+        padding: 5px 8px;
+        min-width: 80px;
+    }
+    
+    #game-canvas {
+        max-height: 55vh;
+        max-width: min(85vw, 350px);
+    }
+    
+    /* Ajustar webcam para mobile */
+    .floating-webcam.size-small {
+        width: 100px;
+        height: 75px;
+    }
+    
+    .floating-webcam.size-medium {
+        width: 120px;
+        height: 90px;
+    }
+    
+    .floating-webcam.size-large {
+        width: 140px;
+        height: 105px;
+    }
+    
+    /* Controles menores para mobile */
+    .webcam-mini-controls {
+        bottom: 4px;
+        padding: 4px;
+        gap: 4px;
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    
+    .mini-control-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+    
+    /* Sempre mostrar controles no mobile */
+    .floating-webcam .webcam-mini-controls {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    
+    .mobile-controls button {
+        min-width: 45px;
+        min-height: 45px;
+    }
+    
+    .control-row {
+        gap: 10px;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .game-container {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 10px;
+    }
+    
+    .header {
+        order: 1;
+        margin-bottom: 0;
+        flex: 0 0 auto;
+        writing-mode: vertical-lr;
+        text-orientation: mixed;
+        width: 120px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    
+    .score-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .game-board {
+        order: 2;
+        flex: 1;
+        margin-bottom: 0;
+        max-height: 100vh;
+    }
+    
+    .mobile-controls {
+        order: 3;
+        flex: 0 0 auto;
+        width: 120px;
+    }
+    
+    .controls {
+        display: none;
+    }
+    
+    #game-canvas {
+        max-height: 85vh;
+        max-width: min(55vw, 450px);
+    }
+}
+
+/* Animações */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 20px #00ffff; }
+    50% { text-shadow: 0 0 30px #00ffff, 0 0 40px #00ffff; }
+    100% { text-shadow: 0 0 20px #00ffff; }
+}
+
+@keyframes lineComplete {
+    0% { 
+        background-color: transparent;
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    25% { 
+        background-color: rgba(255, 255, 255, 0.8);
+        transform: scaleX(1.1);
+    }
+    50% { 
+        background-color: rgba(255, 255, 0, 0.9);
+        transform: scaleX(1.2);
+    }
+    75% { 
+        background-color: rgba(255, 0, 0, 0.7);
+        transform: scaleX(1.1);
+    }
+    100% { 
+        background-color: transparent;
+        transform: scaleX(0);
+        opacity: 0;
+    }
+}
+
+@keyframes explosion {
+    0% { 
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% { 
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+    100% { 
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+@keyframes particleFloat {
+    0% { 
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% { 
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes scoreBonus {
+    0% { 
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    50% { 
+        transform: translateY(-20px) scale(1.2);
+        opacity: 1;
+    }
+    100% { 
+        transform: translateY(-40px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.game-over-screen {
+    animation: pulse 2s infinite;
+}
+
+.header h1 {
+    animation: glow 2s ease-in-out infinite;
+}
+
+.line-complete {
+    animation: lineComplete 0.6s ease-in-out forwards;
+}
+
+.explosion-effect {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #ffff00, #ff6600, #ff0000);
+    border-radius: 50%;
+    animation: explosion 0.5s ease-out forwards;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #00ffff;
+    border-radius: 50%;
+    animation: particleFloat 1s ease-out forwards;
+    pointer-events: none;
+}
+
+.score-bonus {
+    position: absolute;
+    color: #ffff00;
+    font-weight: bold;
+    font-size: 1.5em;
+    text-shadow: 2px 2px 4px #000;
+    animation: scoreBonus 1s ease-out forwards;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.canvas-shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+.combo-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ff00ff;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000;
+    animation: scoreBonus 1.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 101;
+}
